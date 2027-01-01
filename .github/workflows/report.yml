@@ -24,7 +24,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: base
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: "*/uv.lock"
@@ -67,7 +67,7 @@ jobs:
             echo "[Paper PDF](${{ steps.paper.outputs.artifact-url }}) · [Full rankings and diff CSV](${{ steps.runs.outputs.artifact-url }}) · [Workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
           } >> runs/report.md
           cat runs/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: marocchino/sticky-pull-request-comment@v3.0.5
+      - uses: marocchino/sticky-pull-request-comment@v4.0.2
         with:
           header: hof-report
           path: runs/report.md
